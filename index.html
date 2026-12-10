@@ -110,6 +110,7 @@
     transition: background .2s ease;
   }
   .tab[data-section="todos"].active::before   { background: var(--sage); }
+  .tab[data-section="agenda"].active::before  { background: #7B54A8; }
   .tab[data-section="talks"].active::before   { background: var(--rose); }
   .tab[data-section="payments"].active::before{ background: var(--ochre); }
   .tab[data-section="backup"].active::before  { background: var(--ink-soft); }
@@ -363,6 +364,102 @@
   .status-btn.paid   { background: var(--sage-bg);  color: var(--sage);  border-color: var(--sage-bg); }
   .status-btn.unpaid { background: var(--ochre-bg); color: var(--ochre); border-color: var(--ochre-bg); }
 
+  /* ---------- Ajanda ---------- */
+  .tab-badge {
+    position: absolute; top: 8px; right: 8px;
+    min-width: 18px; height: 18px; padding: 0 5px;
+    border-radius: 9px; background: var(--red); color: #fff;
+    font: 600 11px/18px 'Inter', sans-serif; text-align: center;
+  }
+  .tab-badge[hidden] { display: none; }
+
+  [data-cat="dogum"]  { --c: #BE4F6B; --cbg: #F8E7EB; }
+  [data-cat="is"]     { --c: #3A6BA8; --cbg: #E4ECF6; }
+  [data-cat="saglik"] { --c: #4F8A45; --cbg: #E5F0E2; }
+  [data-cat="astro"]  { --c: #7B54A8; --cbg: #EEE6F6; }
+  [data-cat="diger"]  { --c: #A8731F; --cbg: #F6EBD6; }
+
+  .ag-top { display: flex; gap: 10px 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .ag-top .chips { margin: 0; }
+  .cat-chip { display: inline-flex; align-items: center; gap: 7px; }
+  .cat-chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: 0 0 10px; }
+  .cat-chip[data-cat].active { background: var(--cbg); color: var(--c); border-color: var(--c); }
+
+  .ag-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 28px 30px; grid-template-areas: "month year" "day next"; }
+  .ag-month { grid-area: month; } .ag-year { grid-area: year; }
+  .ag-day { grid-area: day; }     .ag-next { grid-area: next; }
+
+  .ag-nav { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; min-height: 36px; }
+  .ag-nav h2, .ag-panel-head h2 { font-family: 'Fraunces', Georgia, serif; font-size: 18px; font-weight: 600; margin: 0; }
+  .ag-nav h2 { flex: 1; text-align: center; }
+  .ag-nav button {
+    border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+    width: 36px; height: 36px; border-radius: 8px; font-size: 18px; line-height: 1; cursor: pointer; padding: 0;
+  }
+  .ag-nav button.wide { width: auto; padding: 0 12px; font: 500 13px 'Inter', sans-serif; }
+
+  .ag-dow, .ag-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+  .ag-dow span { font-size: 11px; color: var(--ink-faint); text-align: center; padding: 4px 0; }
+  .ag-cell {
+    border: 1px solid transparent; border-radius: 8px; background: transparent;
+    height: 78px; padding: 5px 4px 4px; cursor: pointer; color: var(--ink);
+    font: 500 13px 'Inter', sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; overflow: hidden;
+  }
+  .ag-cell .n { width: 24px; height: 24px; line-height: 24px; border-radius: 50%; text-align: center; flex: 0 0 24px; }
+  .ag-cell.out { color: var(--ink-faint); opacity: .55; }
+  .ag-cell.today .n { background: var(--ink); color: var(--paper); font-weight: 600; }
+  .ag-cell.sel { background: #fff; border-color: var(--ink-soft); }
+  .ag-bars { width: 100%; display: flex; flex-direction: column; gap: 2px; }
+  .ag-bars i { height: 6px; border-radius: 3px; background: var(--c); }
+
+  .ag-minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .ag-mini {
+    border: 1px solid transparent; border-radius: 8px; background: transparent; cursor: pointer;
+    padding: 5px 4px 4px; text-align: left; color: var(--ink); font-family: 'Inter', sans-serif; min-width: 0;
+    display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+  }
+  .ag-mini.cur { background: #fff; border-color: var(--line); }
+  .ag-mini b { display: block; font: 600 12px 'Fraunces', Georgia, serif; margin: 0 0 3px 2px; }
+  .ag-mini .g { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .ag-mini .g span {
+    font-size: 8.5px; text-align: center; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; color: var(--ink-soft);
+  }
+  .ag-mini .g span.has { color: #fff; font-weight: 600; }
+  .ag-mini .g span.today { box-shadow: 0 0 0 1.5px var(--ink); }
+
+  .ag-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .ag-empty { color: var(--ink-faint); font-size: 14px; padding: 16px 4px; }
+  .ev-row {
+    display: flex; align-items: flex-start; gap: 11px; width: 100%; text-align: left;
+    border: none; border-bottom: 1px solid var(--line); background: transparent;
+    padding: 11px 4px; cursor: pointer; color: var(--ink); font-family: 'Inter', sans-serif;
+  }
+  .ev-row:hover { background: #fff; }
+  .ev-row .bar { width: 4px; align-self: stretch; border-radius: 2px; background: var(--c); flex: 0 0 4px; }
+  .ev-row .ico { font-size: 17px; line-height: 1.3; flex: 0 0 auto; }
+  .ev-row .body { flex: 1; min-width: 0; }
+  .ev-row .t { font-size: 15px; line-height: 1.35; word-break: break-word; }
+  .ev-row .s { font-size: 12px; line-height: 1.5; color: var(--ink-soft); margin-top: 2px; word-break: break-word; }
+  .ev-row .s em { font-style: normal; font-weight: 600; color: var(--c); }
+
+  #ev-gate, #rem-gate { align-items: flex-start; overflow-y: auto; padding-top: calc(20px + env(safe-area-inset-top)); }
+  #ev-gate .gate-box, #rem-gate .gate-box { margin: auto; max-width: 460px; }
+  #ev-gate .gate-box input { margin: 0; min-width: 0; }
+  #ev-gate select { width: 100%; min-width: 0; }
+  #ev-gate input[type="date"], #ev-gate input[type="time"] { -webkit-appearance: none; appearance: none; min-height: 46px; text-align: left; }
+  #ev-gate .chips { margin-bottom: 14px; }
+  .ev-line { display: flex; gap: 8px; margin-bottom: 14px; }
+  .ev-line > * { flex: 1 1 0; min-width: 0; }
+  #ev-bday > :first-child { flex-grow: .8; }
+  #ev-bday select, #ev-bday input { width: 100%; padding-left: 10px; padding-right: 8px; }
+  .ev-line > .mic-btn { flex: 0 0 46px; width: 46px; height: 46px; }
+  .ev-cap { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+  #rem-list { border-top: 1px solid var(--line); margin-bottom: 18px; }
+  #rem-list .ev-row { cursor: default; }
+  #rem-list .ev-row:hover { background: transparent; }
+
   .empty-state { padding: 40px 8px; text-align: center; color: var(--ink-faint); font-size: 14px; }
 
   /* ---------- Kartlar ---------- */
@@ -399,7 +496,7 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity .2s ease, transform .2s ease;
-    z-index: 60;
+    z-index: 120;
     max-width: 88vw;
     text-align: center;
   }
@@ -450,6 +547,13 @@
     .sleep-item { grid-template-columns: 1fr auto auto; row-gap: 4px; }
     .sleep-note { grid-column: 1 / -1; }
     .sleep-chart { gap: 5px; }
+    .ag-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; grid-template-areas: "month" "day" "year" "next"; }
+    .ag-cell { height: 48px; padding: 3px 3px 2px; gap: 2px; }
+    .ag-bars i { height: 4px; }
+    .ag-minis { gap: 4px; margin: 0 -6px; }
+    .ag-mini { padding: 4px 2px; }
+    .tab-badge { top: 6px; right: 4px; }
+    #ev-gate .gate-box, #rem-gate .gate-box { padding: 20px 18px; }
   }
 </style>
 </head>
@@ -458,6 +562,7 @@
 <div class="app">
   <div class="tabs">
     <button class="tab active" data-section="todos"><span>Yapılacaklar</span></button>
+    <button class="tab" data-section="agenda"><span>Ajanda</span><b class="tab-badge" id="ag-badge" hidden></b></button>
     <button class="tab" data-section="talks"><span>Uyku Günlüğü</span></button>
     <button class="tab" data-section="payments"><span>Ödemeler</span></button>
     <button class="tab" data-section="backup"><span>Yedek</span></button>
@@ -489,6 +594,46 @@
         <button class="chip" data-filter="diğer">Diğer</button>
       </div>
       <div class="list" id="todo-list"></div>
+    </div>
+
+    <!-- AJANDA -->
+    <div class="section" id="agenda">
+      <div class="page-header">
+        <p class="eyebrow">Takvim</p>
+        <h1>Ajanda</h1>
+      </div>
+      <div class="ag-top">
+        <div class="chips" id="ag-filters"></div>
+        <button class="btn" id="ag-add">+ Yeni kayıt</button>
+      </div>
+      <div class="ag-grid">
+        <div class="ag-month">
+          <div class="ag-nav">
+            <button id="ag-prev-m" aria-label="Önceki ay">‹</button>
+            <h2 id="ag-month-title"></h2>
+            <button class="wide" id="ag-today">Bugün</button>
+            <button id="ag-next-m" aria-label="Sonraki ay">›</button>
+          </div>
+          <div class="ag-dow"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
+          <div class="ag-days" id="ag-days"></div>
+        </div>
+        <div class="ag-year">
+          <div class="ag-nav">
+            <button id="ag-prev-y" aria-label="Önceki yıl">‹</button>
+            <h2 id="ag-year-title"></h2>
+            <button id="ag-next-y" aria-label="Sonraki yıl">›</button>
+          </div>
+          <div class="ag-minis" id="ag-minis"></div>
+        </div>
+        <div class="ag-day">
+          <div class="ag-panel-head"><h2 id="ag-day-title"></h2><button class="link-btn" id="ag-add-day">Bu güne ekle</button></div>
+          <div id="ag-day-list"></div>
+        </div>
+        <div class="ag-next">
+          <div class="ag-panel-head"><h2>Yaklaşanlar</h2></div>
+          <div id="ag-next-list"></div>
+        </div>
+      </div>
     </div>
 
     <!-- UYKU GÜNLÜĞÜ -->
@@ -602,6 +747,56 @@
   </div>
 </div>
 
+<div class="gate" id="ev-gate">
+  <form class="gate-box" id="ev-form" novalidate>
+    <h2 id="ev-head">Yeni kayıt</h2>
+    <div class="chips" id="ev-cats"></div>
+    <div class="ev-line">
+      <input type="text" id="ev-title" maxlength="200" autocomplete="off">
+      <button type="button" class="mic-btn" data-target="ev-title" aria-label="Sesli yaz">🎤</button>
+    </div>
+    <div class="ev-line" id="ev-when">
+      <div class="field-group"><label for="ev-date">Tarih</label><input type="date" id="ev-date"></div>
+      <div class="field-group"><label for="ev-time">Saat (isteğe bağlı)</label><input type="time" id="ev-time"></div>
+    </div>
+    <div class="ev-line" id="ev-bday">
+      <div class="field-group"><label for="ev-bd">Gün</label><select id="ev-bd"></select></div>
+      <div class="field-group"><label for="ev-bm">Ay</label><select id="ev-bm"></select></div>
+      <div class="field-group"><label for="ev-by">Doğum yılı</label><input type="text" inputmode="numeric" maxlength="4" id="ev-by" placeholder="opsiyonel" autocomplete="off"></div>
+    </div>
+    <div class="field-group" id="ev-rep-box" style="margin-bottom:14px">
+      <label for="ev-rep">Tekrar</label>
+      <select id="ev-rep">
+        <option value="yok">Tekrarlanmasın</option>
+        <option value="hafta">Her hafta</option>
+        <option value="ay">Her ay</option>
+        <option value="yil">Her yıl</option>
+      </select>
+    </div>
+    <div class="ev-cap">Ne zaman hatırlatayım?</div>
+    <div class="chips" id="ev-leads"></div>
+    <div class="ev-line"><input type="text" id="ev-note" placeholder="Not (isteğe bağlı)" maxlength="300" autocomplete="off"></div>
+    <div class="gate-row">
+      <button type="button" class="link-btn" id="ev-del" style="color:var(--red)">Sil</button>
+      <div style="display:flex;gap:8px;margin-left:auto">
+        <button type="button" class="btn ghost" id="ev-cancel">Vazgeç</button>
+        <button type="submit" class="btn">Kaydet</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="gate" id="rem-gate">
+  <div class="gate-box">
+    <h2>Hatırlatma</h2>
+    <div id="rem-list"></div>
+    <div class="gate-row">
+      <button class="link-btn" id="rem-later">Sonra hatırlat</button>
+      <button class="btn" id="rem-ok">Tamam, gördüm</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -617,7 +812,7 @@
   var SKIP_KEY    = 'defterim.skipped';
   var TOMBSTONE_DAYS = 60;
 
-  var state = { todos: [], talks: [], payments: [] };
+  var state = { todos: [], talks: [], payments: [], events: [] };
   var creds = null;          // { id, key }
   var syncTimer = null;
   var pollTimer = null;
@@ -656,13 +851,14 @@
     return {
       todos:    (Array.isArray(s.todos)    ? s.todos    : []).map(normalizeItem).filter(Boolean),
       talks:    (Array.isArray(s.talks)    ? s.talks    : []).map(normalizeItem).filter(Boolean),
-      payments: (Array.isArray(s.payments) ? s.payments : []).map(normalizeItem).filter(Boolean)
+      payments: (Array.isArray(s.payments) ? s.payments : []).map(normalizeItem).filter(Boolean),
+      events:   (Array.isArray(s.events)   ? s.events   : []).map(normalizeItem).filter(Boolean)
     };
   }
 
   function purgeTombstones(s) {
     var cutoff = now() - TOMBSTONE_DAYS * 86400000;
-    ['todos', 'talks', 'payments'].forEach(function (k) {
+    ['todos', 'talks', 'payments', 'events'].forEach(function (k) {
       s[k] = s[k].filter(function (it) { return !it.deleted || it.updatedAt > cutoff; });
     });
   }
@@ -789,6 +985,7 @@
     state.todos    = mergeLists(state.todos, r.todos);
     state.talks    = mergeLists(state.talks, r.talks);
     state.payments = mergeLists(state.payments, r.payments);
+    state.events   = mergeLists(state.events, r.events);
     purgeTombstones(state);
   }
 
@@ -1154,6 +1351,437 @@
     renderPayments(); saveLocal(); scheduleSync();
   });
 
+  // ================= Ajanda =================
+  var AYLAR  = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  var GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+  var CATS = {
+    dogum:  { label: 'Doğum günü', icon: '🎂', leads: [7, 0], ph: 'Kimin doğum günü?' },
+    is:     { label: 'İş',         icon: '💼', leads: [1, 0], ph: 'Ör. toplantı, görüşme' },
+    saglik: { label: 'Sağlık',     icon: '🩺', leads: [1, 0], ph: 'Ör. diş hekimi randevusu' },
+    astro:  { label: 'Astroloji',  icon: '✨', leads: [0],    ph: 'Ör. dolunay, Merkür retrosu' },
+    diger:  { label: 'Diğer',      icon: '📌', leads: [1, 0], ph: 'Ne hatırlatayım?' }
+  };
+  var CAT_KEYS = ['dogum', 'is', 'saglik', 'astro', 'diger'];
+  var CAT_HEX  = { dogum: '#BE4F6B', is: '#3A6BA8', saglik: '#4F8A45', astro: '#7B54A8', diger: '#A8731F' };
+  var LEADS = [[0, 'O gün'], [1, '1 gün önce'], [3, '3 gün önce'], [7, '1 hafta önce'], [30, '1 ay önce']];
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(y, m, d) { return y + '-' + pad2(m + 1) + '-' + pad2(d); }      // m: 0-11
+  function keyOf(dt) { return ymd(dt.getFullYear(), dt.getMonth(), dt.getDate()); } // yerel gün (UTC değil)
+  function todayKey() { return keyOf(new Date()); }
+  function dim(y, m) { return new Date(y, m + 1, 0).getDate(); }
+  function parts(k) { return { y: +k.slice(0, 4), m: +k.slice(5, 7) - 1, d: +k.slice(8, 10) }; }
+  function dayNum(k) { var p = parts(k); return Math.round(Date.UTC(p.y, p.m, p.d) / 86400000); }
+  function numKey(n) { var d = new Date(n * 86400000); return ymd(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
+  function longDate(k) {
+    var p = parts(k);
+    return p.d + ' ' + AYLAR[p.m] + ' ' + GUNLER[new Date(p.y, p.m, p.d).getDay()];
+  }
+
+  var agFilter = 'tumu';
+  var agSel = todayKey();
+  var agY = parts(agSel).y, agM = parts(agSel).m;
+
+  function catOf(ev) { return CATS[ev.cat] ? ev.cat : 'diger'; }
+  function repOf(ev) { return catOf(ev) === 'dogum' ? 'yil' : (ev.repeat || 'yok'); }
+  function allEvents() {
+    return live(state.events).filter(function (ev) { return /^\d{4}-\d{2}-\d{2}$/.test(ev.date || ''); });
+  }
+  function shownEvents() {
+    return allEvents().filter(function (ev) { return agFilter === 'tumu' || catOf(ev) === agFilter; });
+  }
+
+  // Bir kaydın [from, to] arasındaki bütün günleri
+  function expand(ev, from, to) {
+    var out = [], r = repOf(ev), s = parts(ev.date), y, m;
+    var fy = +from.slice(0, 4), ty = +to.slice(0, 4);
+    function add(k) { if (k >= from && k <= to && k >= ev.date) out.push(k); }
+    if (r === 'yil') {
+      for (y = fy; y <= ty; y++) add(ymd(y, s.m, Math.min(s.d, dim(y, s.m))));
+    } else if (r === 'ay') {
+      for (y = fy; y <= ty; y++) for (m = 0; m < 12; m++) add(ymd(y, m, Math.min(s.d, dim(y, m))));
+    } else if (r === 'hafta') {
+      var n = dayNum(ev.date), gap = dayNum(from) - n, last = dayNum(to);
+      if (gap > 0) n += Math.ceil(gap / 7) * 7;
+      for (; n <= last; n += 7) add(numKey(n));
+    } else {
+      add(ev.date);
+    }
+    return out;
+  }
+
+  function dayMap(from, to) {
+    var map = {};
+    shownEvents().forEach(function (ev) {
+      expand(ev, from, to).forEach(function (k) { (map[k] = map[k] || []).push(ev); });
+    });
+    Object.keys(map).forEach(function (k) {
+      map[k].sort(function (a, b) {
+        return (a.time || '').localeCompare(b.time || '') || String(a.title).localeCompare(String(b.title), 'tr');
+      });
+    });
+    return map;
+  }
+
+  function ageText(ev, k) {
+    if (catOf(ev) !== 'dogum' || ev.noYear) return '';
+    var age = parts(k).y - parts(ev.date).y;
+    if (age <= 0) return '';
+    return age + ' yaşına ' + (k < todayKey() ? 'girdi' : 'giriyor');
+  }
+  function leftText(k) {
+    var n = dayNum(k) - dayNum(todayKey());
+    if (n === 0) return 'Bugün';
+    if (n === 1) return 'Yarın';
+    if (n === -1) return 'Dün';
+    return n > 0 ? n + ' gün kaldı' : (-n) + ' gün önceydi';
+  }
+
+  function evRow(ev, k, withDate, tag) {
+    var c = catOf(ev), bits = [];
+    if (withDate) { bits.push('<em>' + leftText(k) + '</em>'); bits.push(longDate(k)); }
+    if (ev.time) bits.push(esc(ev.time));
+    if (!withDate) bits.push(CATS[c].label);
+    var age = ageText(ev, k);
+    if (age) bits.push(age);
+    return '<' + tag + ' class="ev-row" data-cat="' + c + '" data-id="' + esc(ev.id) + '">' +
+      '<span class="bar"></span><span class="ico">' + CATS[c].icon + '</span>' +
+      '<span class="body"><div class="t">' + esc(ev.title) + '</div><div class="s">' + bits.join(' · ') + '</div>' +
+      (ev.note ? '<div class="s">' + esc(ev.note) + '</div>' : '') + '</span></' + tag + '>';
+  }
+
+  function uniqCats(list) {
+    var seen = {}, out = [];
+    list.forEach(function (ev) { var c = catOf(ev); if (!seen[c]) { seen[c] = 1; out.push(c); } });
+    return out;
+  }
+  function catBackground(cats) {
+    if (cats.length === 1) return CAT_HEX[cats[0]];
+    var w = 100 / cats.length;
+    return 'linear-gradient(90deg,' + cats.map(function (c, i) {
+      return CAT_HEX[c] + ' ' + (w * i) + '% ' + (w * (i + 1)) + '%';
+    }).join(',') + ')';
+  }
+
+  function renderAgenda() {
+    var today = todayKey();
+    var map = dayMap(ymd(agY - 1, 11, 1), ymd(agY + 1, 0, 31));
+
+    // süzgeç + renk anahtarı
+    document.getElementById('ag-filters').innerHTML =
+      '<button class="chip' + (agFilter === 'tumu' ? ' active' : '') + '" data-f="tumu">Tümü</button>' +
+      CAT_KEYS.map(function (c) {
+        return '<button class="chip cat-chip' + (agFilter === c ? ' active' : '') + '" data-f="' + c + '" data-cat="' + c + '"><i></i>' + CATS[c].label + '</button>';
+      }).join('');
+
+    // ay
+    document.getElementById('ag-month-title').textContent = AYLAR[agM] + ' ' + agY;
+    var off = (new Date(agY, agM, 1).getDay() + 6) % 7;
+    var startN = dayNum(ymd(agY, agM, 1)) - off;
+    var cells = Math.ceil((off + dim(agY, agM)) / 7) * 7;
+    var html = '';
+    for (var i = 0; i < cells; i++) {
+      var k = numKey(startN + i), p = parts(k), evs = map[k] || [];
+      html += '<button class="ag-cell' + (p.m !== agM ? ' out' : '') + (k === today ? ' today' : '') + (k === agSel ? ' sel' : '') +
+        '" data-k="' + k + '" aria-label="' + longDate(k) + (evs.length ? ', ' + evs.length + ' kayıt' : '') + '"' +
+        (evs.length ? ' title="' + esc(evs.map(function (e) { return e.title; }).join(' · ')) + '"' : '') + '>' +
+        '<span class="n">' + p.d + '</span><span class="ag-bars">' +
+        evs.slice(0, 3).map(function (e) { return '<i data-cat="' + catOf(e) + '"></i>'; }).join('') +
+        '</span></button>';
+    }
+    document.getElementById('ag-days').innerHTML = html;
+
+    // yıl
+    document.getElementById('ag-year-title').textContent = agY;
+    var minis = '';
+    for (var m = 0; m < 12; m++) {
+      var lead = (new Date(agY, m, 1).getDay() + 6) % 7, g = '';
+      for (var b = 0; b < lead; b++) g += '<span></span>';
+      for (var d = 1; d <= dim(agY, m); d++) {
+        var mk = ymd(agY, m, d), me = map[mk];
+        g += '<span class="' + (me ? 'has' : '') + (mk === today ? ' today' : '') + '"' +
+          (me ? ' style="background:' + catBackground(uniqCats(me)) + '"' : '') + '>' + d + '</span>';
+      }
+      minis += '<button class="ag-mini' + (m === agM ? ' cur' : '') + '" data-m="' + m + '" aria-label="' + AYLAR[m] + ' ' + agY + '"><b>' + AYLAR[m] + '</b><div class="g">' + g + '</div></button>';
+    }
+    document.getElementById('ag-minis').innerHTML = minis;
+
+    // seçili gün
+    document.getElementById('ag-day-title').textContent = longDate(agSel);
+    var dl = dayMap(agSel, agSel)[agSel] || [];
+    document.getElementById('ag-day-list').innerHTML = dl.length
+      ? dl.map(function (ev) { return evRow(ev, agSel, false, 'button'); }).join('')
+      : '<div class="ag-empty">Bu gün için kayıt yok.</div>';
+
+    // yaklaşanlar: her kaydın önümüzdeki 90 gündeki ilk tarihi
+    var next = [];
+    shownEvents().forEach(function (ev) {
+      var ks = expand(ev, today, numKey(dayNum(today) + 90));
+      if (ks.length) next.push({ ev: ev, k: ks[0] });
+    });
+    next.sort(function (a, b) { return a.k.localeCompare(b.k) || (a.ev.time || '').localeCompare(b.ev.time || ''); });
+    document.getElementById('ag-next-list').innerHTML = next.length
+      ? next.slice(0, 10).map(function (x) { return evRow(x.ev, x.k, true, 'button'); }).join('')
+      : '<div class="ag-empty">Önümüzdeki 3 ayda kayıt yok.</div>';
+
+    updateBadge();
+  }
+
+  function agGo(y, m) {
+    var dt = new Date(y, m, 1);
+    agY = dt.getFullYear(); agM = dt.getMonth();
+    renderAgenda();
+  }
+  function agShow(k) { agSel = k; agGo(parts(k).y, parts(k).m); }
+
+  document.getElementById('ag-prev-m').addEventListener('click', function () { agGo(agY, agM - 1); });
+  document.getElementById('ag-next-m').addEventListener('click', function () { agGo(agY, agM + 1); });
+  document.getElementById('ag-prev-y').addEventListener('click', function () { agGo(agY - 1, agM); });
+  document.getElementById('ag-next-y').addEventListener('click', function () { agGo(agY + 1, agM); });
+  document.getElementById('ag-today').addEventListener('click', function () { agShow(todayKey()); });
+  document.getElementById('ag-days').addEventListener('click', function (e) {
+    var c = e.target.closest('.ag-cell');
+    if (c) agShow(c.dataset.k);
+  });
+  document.getElementById('ag-minis').addEventListener('click', function (e) {
+    var c = e.target.closest('.ag-mini');
+    if (!c) return;
+    agGo(agY, +c.dataset.m);
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      document.querySelector('.ag-month').scrollIntoView({ block: 'start' });
+    }
+  });
+  document.getElementById('ag-filters').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip');
+    if (c) { agFilter = c.dataset.f; renderAgenda(); }
+  });
+  document.getElementById('ag-add').addEventListener('click', function () { openEvent(null); });
+  document.getElementById('ag-add-day').addEventListener('click', function () { openEvent(null); });
+  ['ag-day-list', 'ag-next-list'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', function (e) {
+      var r = e.target.closest('.ev-row');
+      if (!r) return;
+      var ev = state.events.find(function (x) { return x.id === r.dataset.id; });
+      if (ev) openEvent(ev);
+    });
+  });
+
+  // ---- kayıt penceresi ----
+  var evGate = document.getElementById('ev-gate');
+  var evId = null, evCat = 'dogum', evLeads = [], evLeadsTouched = false;
+
+  function el(id) { return document.getElementById(id); }
+
+  (function () {
+    var o = '';
+    for (var d = 1; d <= 31; d++) o += '<option>' + d + '</option>';
+    el('ev-bd').innerHTML = o;
+    el('ev-bm').innerHTML = AYLAR.map(function (a, i) { return '<option value="' + i + '">' + a + '</option>'; }).join('');
+  })();
+
+  function paintEvForm() {
+    el('ev-cats').innerHTML = CAT_KEYS.map(function (c) {
+      return '<button type="button" class="chip cat-chip' + (evCat === c ? ' active' : '') + '" data-cat="' + c + '"><i></i>' + CATS[c].label + '</button>';
+    }).join('');
+    el('ev-leads').innerHTML = LEADS.map(function (l) {
+      return '<button type="button" class="chip' + (evLeads.indexOf(l[0]) >= 0 ? ' active' : '') + '" data-l="' + l[0] + '">' + l[1] + '</button>';
+    }).join('');
+    var b = evCat === 'dogum';
+    el('ev-bday').style.display = b ? '' : 'none';
+    el('ev-when').style.display = b ? 'none' : '';
+    el('ev-rep-box').style.display = b ? 'none' : '';
+    el('ev-title').placeholder = CATS[evCat].ph;
+  }
+
+  function openEvent(ev) {
+    evId = ev ? ev.id : null;
+    evCat = ev ? catOf(ev) : (agFilter !== 'tumu' ? agFilter : 'dogum');
+    evLeads = (ev ? ev.leads || [] : CATS[evCat].leads).slice();
+    evLeadsTouched = !!ev;
+    var base = parts(ev ? ev.date : agSel);
+    el('ev-head').textContent = ev ? 'Kaydı düzenle' : 'Yeni kayıt';
+    el('ev-title').value = ev ? ev.title : '';
+    el('ev-note').value = ev ? ev.note || '' : '';
+    el('ev-date').value = ev && !ev.noYear ? ev.date : agSel;
+    el('ev-time').value = ev ? ev.time || '' : '';
+    el('ev-rep').value = ev ? ev.repeat || 'yok' : 'yok';
+    el('ev-bd').value = base.d;
+    el('ev-bm').value = base.m;
+    el('ev-by').value = ev && catOf(ev) === 'dogum' && !ev.noYear ? base.y : '';
+    el('ev-del').style.visibility = ev ? 'visible' : 'hidden';
+    paintEvForm();
+    evGate.classList.add('show');
+    evGate.scrollTop = 0;
+  }
+  function closeEvent() {
+    if (activeMic && recognition) recognition.stop();
+    evGate.classList.remove('show');
+    evId = null;
+  }
+
+  el('ev-cats').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip');
+    if (!c || c.dataset.cat === evCat) return;
+    var was = evCat;
+    evCat = c.dataset.cat;
+    if (!evLeadsTouched) evLeads = CATS[evCat].leads.slice();
+    // gün bilgisini iki tarih alanı arasında taşı
+    if (evCat === 'dogum' && el('ev-date').value) {
+      var p = parts(el('ev-date').value);
+      el('ev-bd').value = p.d; el('ev-bm').value = p.m;
+    } else if (was === 'dogum') {
+      var y = parts(agSel).y, m = +el('ev-bm').value;
+      el('ev-date').value = ymd(y, m, Math.min(+el('ev-bd').value, dim(y, m)));
+    }
+    paintEvForm();
+  });
+  el('ev-leads').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip');
+    if (!c) return;
+    var l = +c.dataset.l, i = evLeads.indexOf(l);
+    if (i >= 0) evLeads.splice(i, 1); else evLeads.push(l);
+    evLeadsTouched = true;
+    paintEvForm();
+  });
+  el('ev-cancel').addEventListener('click', closeEvent);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && evGate.classList.contains('show')) closeEvent();
+  });
+
+  el('ev-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var title = el('ev-title').value.trim();
+    if (!title) { toast(evCat === 'dogum' ? 'Kimin doğum günü olduğunu yaz.' : 'Kısa bir başlık yaz.'); el('ev-title').focus(); return; }
+    var date, noYear = false;
+    if (evCat === 'dogum') {
+      var ys = el('ev-by').value.trim(), m = +el('ev-bm').value, d = +el('ev-bd').value;
+      if (ys && !(/^\d{4}$/.test(ys) && +ys >= 1900 && +ys <= new Date().getFullYear())) {
+        toast('Doğum yılını 4 rakamla yaz ya da boş bırak.'); return;
+      }
+      noYear = !ys;
+      var y = ys ? +ys : 2000; // yıl bilinmiyorsa 29 Şubat'ı da kabul eden bir artık yıl
+      if (d > dim(y, m)) { toast(AYLAR[m] + ' ayında böyle bir gün yok.'); return; }
+      date = ymd(y, m, d);
+    } else {
+      date = el('ev-date').value;
+      if (!date) { toast('Tarih seç.'); return; }
+    }
+    var ev = evId ? state.events.find(function (x) { return x.id === evId; }) : null;
+    if (!ev) {
+      ev = { id: uid(), createdAt: now(), deleted: false };
+      state.events.push(ev);
+    } else if (ev.date !== date) {
+      delete ev.ack; // tarih değişti: hatırlatma yeniden kurulsun
+    }
+    ev.title = title;
+    ev.cat = evCat;
+    ev.date = date;
+    ev.noYear = noYear;
+    ev.time = evCat === 'dogum' ? '' : el('ev-time').value;
+    ev.repeat = evCat === 'dogum' ? 'yil' : el('ev-rep').value;
+    ev.leads = evLeads.slice().sort(function (a, b) { return a - b; });
+    ev.note = el('ev-note').value.trim();
+    ev.deleted = false;
+    ev.updatedAt = now();
+    // az önce elle yazılan şeyi hemen hatırlatma; sıradaki hatırlatmadan başla
+    var due = dueReminders().find(function (x) { return x.ev === ev; });
+    if (due) ev.ack = { k: due.k, s: due.s };
+    closeEvent();
+    if (agFilter !== 'tumu' && agFilter !== ev.cat) agFilter = 'tumu';
+    var t = todayKey();
+    var up = expand(ev, t, numKey(dayNum(t) + 400));
+    agShow(repOf(ev) === 'yok' || !up.length ? date : up[0]);
+    saveLocal(); scheduleSync();
+    toast('Ajandaya kaydedildi.');
+  });
+
+  el('ev-del').addEventListener('click', function () {
+    var ev = state.events.find(function (x) { return x.id === evId; });
+    if (!ev) return;
+    if (!confirm('"' + ev.title + '" silinsin mi?' + (repOf(ev) !== 'yok' ? ' Bütün tekrarları silinir.' : ''))) return;
+    ev.deleted = true; ev.updatedAt = now();
+    closeEvent();
+    renderAgenda(); saveLocal(); scheduleSync();
+  });
+
+  // ---- hatırlatmalar ----
+  // Her kayıt için görülmesi gereken en yakın hatırlatmayı bulur.
+  // ack = { k: gün, s: aşama } -> o günün s aşamasına kadar olan hatırlatmaları görüldü.
+  function dueReminders() {
+    var t = todayKey(), tn = dayNum(t), out = [];
+    allEvents().forEach(function (ev) {
+      var r = repOf(ev), leads = ev.leads || [];
+      if (r === 'hafta') leads = leads.filter(function (l) { return l < 7; });
+      if (r === 'ay')    leads = leads.filter(function (l) { return l < 28; });
+      if (!leads.length) return;
+      var ks = expand(ev, numKey(tn - 3), numKey(tn + 31));
+      for (var i = 0; i < ks.length; i++) {
+        var k = ks[i], left = dayNum(k) - tn, stage;
+        if (left >= 0) {
+          var open = leads.filter(function (l) { return l >= left; });
+          if (!open.length) continue;
+          stage = Math.min.apply(null, open);
+        } else {
+          // gün geçti ve defter hiç açılmadı: 3 güne kadar yine de göster
+          if (leads.indexOf(0) < 0 || keyOf(new Date(ev.createdAt || 0)) > k) continue;
+          stage = 0;
+        }
+        if (ev.ack && (ev.ack.k > k || (ev.ack.k === k && ev.ack.s <= stage))) continue;
+        out.push({ ev: ev, k: k, s: stage });
+        break;
+      }
+    });
+    out.sort(function (a, b) { return a.k.localeCompare(b.k) || (a.ev.time || '').localeCompare(b.ev.time || ''); });
+    return out;
+  }
+
+  function updateBadge() {
+    var n = dueReminders().length, b = el('ag-badge');
+    b.textContent = n;
+    b.hidden = !n;
+  }
+
+  var remGate = el('rem-gate'), remShown = [], remSnooze = 0;
+
+  function checkReminders() {
+    if (document.querySelector('.gate.show') || now() < remSnooze) return;
+    remShown = dueReminders();
+    if (!remShown.length) return;
+    el('rem-list').innerHTML = remShown.map(function (x) { return evRow(x.ev, x.k, true, 'div'); }).join('');
+    remGate.classList.add('show');
+    remGate.scrollTop = 0;
+  }
+
+  el('rem-ok').addEventListener('click', function () {
+    var ids = {};
+    remShown.forEach(function (x) { ids[x.ev.id] = x; });
+    state.events.forEach(function (ev) { // eşitleme sırasında nesneler değişmiş olabilir: id ile bul
+      var x = ids[ev.id];
+      if (x && !ev.deleted) { ev.ack = { k: x.k, s: x.s }; ev.updatedAt = now(); }
+    });
+    remGate.classList.remove('show');
+    renderAgenda(); saveLocal(); scheduleSync();
+  });
+  el('rem-later').addEventListener('click', function () {
+    remSnooze = now() + 2 * 3600000; // 2 saat; defter kapatılıp açılırsa hemen yeniden sorar
+    remGate.classList.remove('show');
+  });
+
+  // Gece yarısı geçerse ya da defter arkadan öne gelirse tazele
+  var agDay = todayKey();
+  function agTick() {
+    if (document.visibilityState !== 'visible') return;
+    var t = todayKey();
+    if (t !== agDay) {
+      if (agSel === agDay) { agSel = t; agY = parts(t).y; agM = parts(t).m; }
+      agDay = t;
+      renderAgenda();
+    }
+    checkReminders();
+  }
+  setInterval(agTick, 60000);
+  document.addEventListener('visibilitychange', function () { setTimeout(agTick, 2500); });
+
   // ================= yedek =================
   function payload() {
     return JSON.stringify({ app: 'defterim', version: 3, savedAt: new Date().toISOString(), data: state });
@@ -1164,18 +1792,19 @@
     try { parsed = JSON.parse(text); }
     catch (err) { toast('Metin okunamadı — eksik kopyalanmış olabilir.'); return; }
     var d = parsed && parsed.data ? parsed.data : parsed;
-    if (!d || (!Array.isArray(d.todos) && !Array.isArray(d.talks) && !Array.isArray(d.payments))) {
+    if (!d || (!Array.isArray(d.todos) && !Array.isArray(d.talks) && !Array.isArray(d.payments) && !Array.isArray(d.events))) {
       toast('Bu bir Defterim yedeği değil.');
       return;
     }
     var imported = normalizeState(d);
     var stamp = now();
-    ['todos', 'talks', 'payments'].forEach(function (k) {
+    ['todos', 'talks', 'payments', 'events'].forEach(function (k) {
       imported[k].forEach(function (it) { it.updatedAt = stamp; });
     });
     state.todos    = mergeLists(state.todos, imported.todos);
     state.talks    = mergeLists(state.talks, imported.talks);
     state.payments = mergeLists(state.payments, imported.payments);
+    state.events   = mergeLists(state.events, imported.events);
     renderAll(); saveLocal(); scheduleSync();
     toast('Yedek yüklendi.');
   }
@@ -1233,7 +1862,7 @@
   document.getElementById('reset-all').addEventListener('click', function () {
     if (!confirm('Bütün maddeler silinecek. Emin misin?')) return;
     var stamp = now();
-    ['todos', 'talks', 'payments'].forEach(function (k) {
+    ['todos', 'talks', 'payments', 'events'].forEach(function (k) {
       state[k].forEach(function (it) { it.deleted = true; it.updatedAt = stamp; });
     });
     renderAll(); saveLocal(); scheduleSync();
@@ -1306,13 +1935,15 @@
     var t = live(state.todos), p = live(state.payments);
     el.textContent = t.length + ' görev (' + t.filter(function (x) { return !x.done; }).length + ' açık) · ' +
                      live(state.talks).length + ' gece · ' +
-                     p.length + ' ödeme (' + p.filter(function (x) { return !x.paid; }).length + ' bekliyor)';
+                     p.length + ' ödeme (' + p.filter(function (x) { return !x.paid; }).length + ' bekliyor) · ' +
+                     allEvents().length + ' ajanda kaydı';
   }
 
   function renderAll() {
     renderTodos();
     renderTalks();
     renderPayments();
+    renderAgenda();
     renderStats();
   }
 
@@ -1334,6 +1965,9 @@
   } else if (!skipped && hasCrypto) {
     setTimeout(openGate, 400);
   }
+
+  // İlk eşitlemeye vakit tanı: diğer cihazda görülen hatırlatma burada tekrar çıkmasın.
+  setTimeout(checkReminders, 3000);
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

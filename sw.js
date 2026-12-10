@@ -1,4 +1,4 @@
-const CACHE = 'defterim-v2';
+const CACHE = 'defterim-v3';
 const SHELL = [
   './',
   './index.html',
